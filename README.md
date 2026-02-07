@@ -461,7 +461,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👨‍💻 Author
 
-AI Business Idea Validator - Full-Stack Project (2024)
+Haqqul Amal Jiddan (2024)
 
 ---
 
