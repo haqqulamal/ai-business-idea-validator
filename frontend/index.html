@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Idea Validator - Startup Feasibility Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>🚀 AI Idea Validator</h1>
+                <p class="subtitle">Analyze Your Business Ideas with AI</p>
+            </div>
+            <div class="nav-links">
+                <button id="tab-submit" class="tab-button active" data-tab="submit">Submit Idea</button>
+                <button id="tab-dashboard" class="tab-button" data-tab="dashboard">Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Submit Idea Tab -->
+        <section id="submit" class="tab-content active">
+            <div class="form-section">
+                <h2>Submit Your Business Idea</h2>
+                <p class="section-description">Get AI-powered feasibility analysis of your startup idea</p>
+                
+                <form id="idea-form" class="idea-form">
+                    <div class="form-group">
+                        <label for="title">Business Idea Title *</label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            name="title" 
+                            placeholder="e.g., AI-Powered Meal Planning App"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Detailed Description *</label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            placeholder="Describe your business idea in detail..."
+                            rows="6"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target-market">Target Market (Optional)</label>
+                            <input 
+                                type="text" 
+                                id="target-market" 
+                                name="target-market" 
+                                placeholder="e.g., Health-conscious professionals aged 25-40"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Estimated Budget (Optional)</label>
+                            <input 
+                                type="number" 
+                                id="budget" 
+                                name="budget" 
+                                placeholder="e.g., 50000"
+                                min="0"
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span class="btn-text">Analyze My Idea</span>
+                        <span class="btn-loader hidden"></span>
+                    </button>
+                </form>
+
+                <!-- Analysis Results -->
+                <div id="analysis-results" class="analysis-results hidden">
+                    <h3>Feasibility Analysis Results</h3>
+                    
+                    <!-- Feasibility Score -->
+                    <div class="score-card">
+                        <div class="score-circle">
+                            <span id="score-value" class="score-number">0</span>
+                            <span class="score-label">/10</span>
+                        </div>
+                        <div class="score-details">
+                            <h4 id="score-title">Feasibility Score</h4>
+                            <p id="score-description">Loading...</p>
+                        </div>
+                    </div>
+
+                    <!-- Executive Summary -->
+                    <div class="result-card">
+                        <h4>Executive Summary</h4>
+                        <p id="executive-summary"></p>
+                    </div>
+
+                    <!-- Problem Summary -->
+                    <div class="result-card">
+                        <h4>Problem Statement</h4>
+                        <p id="problem-summary"></p>
+                    </div>
+
+                    <!-- Target Market Analysis -->
+                    <div class="result-card">
+                        <h4>Target Market Analysis</h4>
+                        <p id="target-market-analysis"></p>
+                    </div>
+
+                    <!-- SWOT Analysis -->
+                    <div class="result-card swot-card">
+                        <h4>SWOT Analysis</h4>
+                        <div class="swot-grid">
+                            <div class="swot-item strengths">
+                                <h5>💪 Strengths</h5>
+                                <ul id="swot-strengths"></ul>
+                            </div>
+                            <div class="swot-item weaknesses">
+                                <h5>⚠️ Weaknesses</h5>
+                                <ul id="swot-weaknesses"></ul>
+                            </div>
+                            <div class="swot-item opportunities">
+                                <h5>🎯 Opportunities</h5>
+                                <ul id="swot-opportunities"></ul>
+                            </div>
+                            <div class="swot-item threats">
+                                <h5>🚨 Threats</h5>
+                                <ul id="swot-threats"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monetization Strategy -->
+                    <div class="result-card">
+                        <h4>Monetization Strategy</h4>
+                        <p id="monetization-strategy"></p>
+                    </div>
+
+                    <!-- Risk Analysis -->
+                    <div class="result-card">
+                        <h4>Risk Analysis</h4>
+                        <p id="risk-analysis"></p>
+                    </div>
+
+                    <button class="btn btn-secondary" id="save-analysis-btn">Save This Analysis</button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your business idea with AI...</p>
+                    <p class="loading-hint">This typically takes 10-30 seconds</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error-message" class="error-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content">
+            <div class="dashboard-section">
+                <h2>My Business Ideas</h2>
+                <p class="section-description">View and compare all your analyzed ideas</p>
+                
+                <div id="ideas-list" class="ideas-grid">
+                    <!-- Ideas will be dynamically populated here -->
+                </div>
+
+                <div id="empty-state" class="empty-state">
+                    <p>📭 No analyzed ideas yet. Submit your first idea to get started!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 AI Business Idea Validator. Powered by Google Gemini AI.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
